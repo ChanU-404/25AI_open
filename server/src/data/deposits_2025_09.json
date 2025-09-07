@@ -1,0 +1,22 @@
+[
+  {"id":"kdb-regular-12","bank":"한국산업은행","name":"KDB 정기예금","termMonths":12,"baseRate":2.5,"maxRate":2.5,"conditions":"조건없음","notes":"2025-09 리포트 기준"},
+  {"id":"kb-star-12","bank":"KB국민은행","name":"KB Star 정기예금","termMonths":12,"baseRate":2.15,"maxRate":2.45,"conditions":"조건없음"},
+  {"id":"shinhan-sseulman-12","bank":"신한은행","name":"쓸만한정기예금","termMonths":12,"baseRate":2.05,"maxRate":2.45,"conditions":"조건없음"},
+  {"id":"woori-won-12","bank":"우리은행","name":"WON정기예금","termMonths":12,"baseRate":2.45,"maxRate":2.45,"conditions":"조건없음"},
+  {"id":"sc-ecogreen-12","bank":"SC제일은행","name":"e-그린세이브예금","termMonths":12,"baseRate":2.55,"maxRate":2.85,"conditions":"신규고객 +0.20%p, My Bag 출금 +0.10%p"},
+  {"id":"hana-regular-12","bank":"하나은행","name":"하나의정기예금","termMonths":12,"baseRate":2.05,"maxRate":2.45,"conditions":"조건없음"},
+  {"id":"ibk-family-12","bank":"IBK기업은행","name":"IBK평생한가족통장(실세금리정기예금)","termMonths":12,"baseRate":2.25,"maxRate":2.45,"conditions":"조건없음"},
+  {"id":"suhyup-hey-12","bank":"Sh수협은행","name":"Hey(iHey) 정기예금","termMonths":12,"baseRate":2.7,"maxRate":2.7,"conditions":"조건없음(다계좌 가능)"},
+  {"id":"suhyup-zero-12","bank":"Sh수협은행","name":"Sh 해양동호회 Zero예금","termMonths":12,"baseRate":2.4,"maxRate":2.75,"conditions":"해양플라스틱 줄이기 서약/봉사/홍보, 신규계좌, 자동이체"},
+  {"id":"jeju-smile-12","bank":"제주은행","name":"스마일 Dream정기예금","termMonths":12,"baseRate":1.9,"maxRate":2.55,"conditions":"모바일가입 우대"},
+  {"id":"jeju-j-12","bank":"제주은행","name":"J정기예금","termMonths":12,"baseRate":2.0,"maxRate":2.75,"conditions":"비대면가입 +0.30%p, 월별 로그인 +0.20%p"},
+  {"id":"jb-direct-12","bank":"전북은행","name":"JB 다이렉트예금통장","termMonths":12,"baseRate":2.55,"maxRate":2.55,"conditions":"조건없음(다이렉트)"},
+  {"id":"kb-star-24","bank":"KB국민은행","name":"KB Star 정기예금","termMonths":24,"baseRate":2.15,"maxRate":2.45,"conditions":"조건없음"},
+  {"id":"kdb-regular-24","bank":"한국산업은행","name":"KDB 정기예금","termMonths":24,"baseRate":2.5,"maxRate":2.5,"conditions":"조건없음"},
+  {"id":"sc-ecogreen-24","bank":"SC제일은행","name":"e-그린세이브예금","termMonths":24,"baseRate":2.55,"maxRate":2.85,"conditions":"신규고객 +0.20%p, My Bag 출금 +0.10%p"},
+  {"id":"suhyup-hey-24","bank":"Sh수협은행","name":"Hey(iHey) 정기예금","termMonths":24,"baseRate":2.7,"maxRate":2.7,"conditions":"조건없음(다계좌 가능)"},
+  {"id":"jeju-j-24","bank":"제주은행","name":"J정기예금","termMonths":24,"baseRate":2.0,"maxRate":2.75,"conditions":"비대면가입 +0.30%p, 월별 로그인 +0.20%p"},
+  {"id":"jb-direct-24","bank":"전북은행","name":"JB 다이렉트예금통장","termMonths":24,"baseRate":2.55,"maxRate":2.55,"conditions":"조건없음(다이렉트)"},
+  {"id":"kbank-codek-12","bank":"케이뱅크","name":"코드K 정기예금","termMonths":12,"baseRate":2.5,"maxRate":2.5,"conditions":"조건없음(간편가입)"},
+  {"id":"kakaobank-regular-12","bank":"카카오뱅크","name":"카카오뱅크 정기예금","termMonths":12,"baseRate":2.5,"maxRate":2.5,"conditions":"조건없음"}
+]

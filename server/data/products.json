@@ -1,0 +1,72 @@
+[
+  {
+    "id": "kdb-regular-12",
+    "bank": "한국산업은행",
+    "name": "KDB 정기예금",
+    "termMonths": 12,
+    "baseRate": 2.5,
+    "maxRate": 2.5,
+    "conditions": "조건없음",
+    "notes": "예시 데이터"
+  },
+  {
+    "id": "kb-star-12",
+    "bank": "KB국민은행",
+    "name": "KB Star 정기예금",
+    "termMonths": 12,
+    "baseRate": 2.15,
+    "maxRate": 2.45,
+    "conditions": "조건없음",
+    "notes": "예시 데이터"
+  },
+  {
+    "id": "shinhan-sseulman-12",
+    "bank": "신한은행",
+    "name": "쓸만한정기예금",
+    "termMonths": 12,
+    "baseRate": 2.05,
+    "maxRate": 2.45,
+    "conditions": "조건없음",
+    "notes": "예시 데이터"
+  },
+  {
+    "id": "woori-won-12",
+    "bank": "우리은행",
+    "name": "WON정기예금",
+    "termMonths": 12,
+    "baseRate": 2.45,
+    "maxRate": 2.45,
+    "conditions": "조건없음",
+    "notes": "예시 데이터"
+  },
+  {
+    "id": "sc-ecogreen-12",
+    "bank": "SC제일은행",
+    "name": "e-그린세이브예금",
+    "termMonths": 12,
+    "baseRate": 2.55,
+    "maxRate": 2.85,
+    "conditions": "신규+0.20%p, My Bag 통장출금+0.10%p",
+    "notes": "예시 데이터"
+  },
+  {
+    "id": "kakaobank-regular-12",
+    "bank": "카카오뱅크",
+    "name": "정기예금",
+    "termMonths": 12,
+    "baseRate": 2.5,
+    "maxRate": 2.5,
+    "conditions": "조건없음",
+    "notes": "예시 데이터"
+  },
+  {
+    "id": "kbank-codek-12",
+    "bank": "케이뱅크",
+    "name": "코드K 정기예금",
+    "termMonths": 12,
+    "baseRate": 2.5,
+    "maxRate": 2.5,
+    "conditions": "조건없음",
+    "notes": "예시 데이터"
+  }
+]

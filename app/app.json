@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Deposit Advisor",
+    "slug": "deposit-advisor",
+    "version": "1.0.0",
+    "platforms": ["ios","android","web"]
+  }
+}
