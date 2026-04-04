@@ -171,3 +171,11 @@ git push -u origin feat/bootstrap-plan
 > 2) API OpenAPI 초안
 > 3) Next.js 페이지 와이어프레임
 > 을 바로 생성할 수 있습니다.
+
+---
+
+## 9. 이번 턴 산출물
+
+- DB 스키마 초안: `docs/kbo-monitor-ddl.sql`
+- API 명세 초안: `docs/openapi/kbo-monitor-v0.yaml`
+- 화면 와이어프레임: `docs/wireframes/web-mvp.md`
