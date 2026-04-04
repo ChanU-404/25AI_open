@@ -14,16 +14,10 @@ type Game = {
   topEvent?: string;
 };
 
-const statusLabel: Record<Game['status'], string> = {
-  scheduled: '예정',
-  live: '진행중',
-  final: '종료',
-  cancelled: '취소',
-};
-
-export default function KboDashboard() {
+export default function KboDashboard({ navigation }: any) {
   const [loading, setLoading] = useState(true);
   const [games, setGames] = useState<Game[]>([]);
+  const [standings, setStandings] = useState<any[]>([]);
   const [asOf, setAsOf] = useState('');
   const [category, setCategory] = useState<'avg' | 'hr' | 'era'>('avg');
   const [leaders, setLeaders] = useState<any[]>([]);
@@ -31,8 +25,9 @@ export default function KboDashboard() {
   const load = async () => {
     setLoading(true);
     try {
-      const [g, l] = await Promise.all([api.kboToday(), api.kboLeaders(category)]);
+      const [g, s, l] = await Promise.all([api.kboToday(), api.kboStandings(), api.kboLeaders(category)]);
       setGames(g.items || []);
+      setStandings((s.items || []).slice(0, 3));
       setAsOf(g.asOf || '');
       setLeaders(l.items || []);
     } finally {
@@ -62,21 +57,32 @@ export default function KboDashboard() {
       <FlatList
         data={games}
         keyExtractor={(item) => item.id}
+        style={{ maxHeight: 260 }}
         renderItem={({ item }) => (
-          <View style={{ backgroundColor: '#111827', borderRadius: 12, padding: 12, marginBottom: 10 }}>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('KboGameDetail', { gameId: item.id })}
+            style={{ backgroundColor: '#111827', borderRadius: 12, padding: 12, marginBottom: 10 }}
+          >
             <Text style={{ color: '#E5E7EB', fontWeight: '700' }}>
               {item.awayTeam} {item.awayScore} : {item.homeScore} {item.homeTeam}
             </Text>
             <Text style={{ color: item.status === 'live' ? '#34D399' : '#9CA3AF' }}>
-              {statusLabel[item.status]}
+              {item.status === 'live' ? '진행중' : item.status === 'final' ? '종료' : item.status === 'scheduled' ? '예정' : '취소'}
               {item.status === 'live' && item.inningNumber ? ` · ${item.inningNumber}회${item.inningHalf === 'top' ? '초' : '말'}` : ''}
             </Text>
             {!!item.topEvent && <Text style={{ color: '#9CA3AF', marginTop: 4 }}>{item.topEvent}</Text>}
-          </View>
+          </TouchableOpacity>
         )}
       />
 
-      <Text style={{ color: '#E5E7EB', marginTop: 8, marginBottom: 8, fontWeight: '700' }}>리더보드</Text>
+      <Text style={{ color: '#E5E7EB', marginTop: 10, marginBottom: 6, fontWeight: '700' }}>상위 순위</Text>
+      {standings.map((s) => (
+        <Text key={s.rank} style={{ color: '#E5E7EB', marginBottom: 3 }}>
+          {s.rank}위 {s.team} ({s.wins}-{s.losses}) 승률 {s.winPct}
+        </Text>
+      ))}
+
+      <Text style={{ color: '#E5E7EB', marginTop: 10, marginBottom: 8, fontWeight: '700' }}>리더보드</Text>
       <View style={{ flexDirection: 'row', gap: 8, marginBottom: 8 }}>
         {(['avg', 'hr', 'era'] as const).map((c) => (
           <TouchableOpacity

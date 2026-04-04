@@ -3,14 +3,11 @@ import cors from 'cors';
 import { CONFIG } from './config';
 import {
   DepositProduct,
-  ProductQuery,
   TermMonths,
-  AskBody,
-  RecommendBody,
-  CalcBody,
   KboGame,
   KboStanding,
   KboLeader,
+  KboGameDetail,
 } from './types';
 import { filterProducts } from './utils/filter';
 import { askLLM } from './llm/openai';
@@ -24,7 +21,7 @@ app.use(express.json());
 
 app.get('/', (_req: Request, res: Response) => {
   res.type('text/plain').send(
-    'Server is running. Try: /api/health, /api/products, /api/kbo/games/today, /api/kbo/standings'
+    'Server is running. Try: /api/health, /api/products, /api/kbo/games/today, /api/kbo/standings, /api/kbo/games/:id, /api/kbo/stream/:id'
   );
 });
 
@@ -48,9 +45,7 @@ app.get('/api/products', (req: Request, res: Response) => {
 
 app.post('/api/ask', async (req: Request, res: Response) => {
   const { question } = req.body;
-
   const term = /24\s*개월|2\s*년/i.test(question) ? 24 : /12\s*개월|1\s*년/i.test(question) ? 12 : undefined;
-
   const rateMatch = question.match(/(\d+(?:\.\d+)?)\s*%/);
   const minBaseRate = rateMatch ? Number(rateMatch[1]) : undefined;
   const requireNoConditions = /조건\s*없/.test(question);
@@ -69,9 +64,7 @@ app.post('/api/ask', async (req: Request, res: Response) => {
     '- 마지막에 추천 상품의 id만 배열로 정리해라. (id_list=["...","...","..."])\n' +
     '- 제공 목록 외의 허위 상품을 제안하지 마라. 금리 수치는 JSON 그대로 사용하라.';
 
-  const jsonList = JSON.stringify(pre, null, 2);
-  const prompt = `질문: ${question}\n\n참고 상품(JSON):\n${jsonList}`;
-
+  const prompt = `질문: ${question}\n\n참고 상품(JSON):\n${JSON.stringify(pre, null, 2)}`;
   const answer = await askLLM(sys, prompt);
   res.json({ answer, previewCount: pre.length });
 });
@@ -91,15 +84,12 @@ app.post('/api/recommend', async (req: Request, res: Response) => {
     '{\n  "items":[\n    {"id": "문자열", "reason": "선정 이유(한국어 간단설명)"}\n  ]\n}\n' +
     '- 다른 말은 금지.';
 
-  const prompt = `입력 상품(JSON):\n${JSON.stringify(filtered, null, 2)}`;
-
-  const content = await askLLM(sys, prompt);
+  const content = await askLLM(sys, `입력 상품(JSON):\n${JSON.stringify(filtered, null, 2)}`);
   res.json({ content });
 });
 
 app.post('/api/calc', (req: Request, res: Response) => {
   const { productId, principal, mode = '단리(만기일시지급)', customRatePct } = req.body;
-
   let months = 12;
   let annualRatePct = customRatePct ?? 2.5;
 
@@ -114,13 +104,28 @@ app.post('/api/calc', (req: Request, res: Response) => {
   res.json({ input: { productId, principal, months, mode, annualRatePct }, output: out });
 });
 
+const kboGames = kboMock.games as KboGame[];
+const kboGameDetails = kboMock.gameDetails as Record<string, KboGameDetail>;
+
 app.get('/api/kbo/games/today', (_req: Request, res: Response) => {
-  const games = (kboMock.games as KboGame[]).map((game) => ({ ...game }));
   res.json({
     serverTime: new Date().toISOString(),
     asOf: kboMock.asOf,
-    count: games.length,
-    items: games,
+    count: kboGames.length,
+    items: kboGames,
+  });
+});
+
+app.get('/api/kbo/games/:gameId', (req: Request, res: Response) => {
+  const game = kboGames.find((g) => g.id === req.params.gameId);
+  if (!game) return res.status(404).json({ error: 'game not found' });
+
+  const detail = kboGameDetails[game.id];
+  return res.json({
+    serverTime: new Date().toISOString(),
+    asOf: kboMock.asOf,
+    game,
+    detail,
   });
 });
 
@@ -137,17 +142,43 @@ app.get('/api/kbo/leaders', (req: Request, res: Response) => {
   const leaders = (kboMock.leaders as Record<'avg' | 'hr' | 'era', KboLeader[]>)[category];
 
   if (!leaders) {
-    return res.status(400).json({
-      error: 'invalid category',
-      allowed: ['avg', 'hr', 'era'],
-    });
+    return res.status(400).json({ error: 'invalid category', allowed: ['avg', 'hr', 'era'] });
   }
 
-  res.json({
+  return res.json({
     serverTime: new Date().toISOString(),
     asOf: kboMock.asOf,
     category,
     items: leaders,
+  });
+});
+
+app.get('/api/kbo/stream/:gameId', (req: Request, res: Response) => {
+  const gameId = req.params.gameId;
+  const game = kboGames.find((g) => g.id === gameId);
+  if (!game) return res.status(404).json({ error: 'game not found' });
+
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+
+  const send = () => {
+    const payload = {
+      serverTime: new Date().toISOString(),
+      asOf: kboMock.asOf,
+      game,
+      lastEvent: kboGameDetails[gameId]?.events?.[0] || null,
+    };
+    res.write(`event: game-update\n`);
+    res.write(`data: ${JSON.stringify(payload)}\n\n`);
+  };
+
+  send();
+  const timer = setInterval(send, 5000);
+
+  req.on('close', () => {
+    clearInterval(timer);
+    res.end();
   });
 });
 

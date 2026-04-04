@@ -3,12 +3,16 @@ declare module 'express' {
     query: any;
     body: any;
     params: any;
+    on: (event: string, cb: () => void) => void;
   }
   export interface Response {
     json: (body: any) => Response;
     status: (code: number) => Response;
     type: (mime: string) => Response;
     send: (body: any) => Response;
+    setHeader: (name: string, value: string) => void;
+    write: (chunk: string) => void;
+    end: () => void;
   }
   type Handler = (req: Request, res: Response) => any;
 

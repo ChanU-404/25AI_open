@@ -72,3 +72,23 @@ export interface KboLeader {
   team: string;
   value: number;
 }
+
+export interface KboGameEvent {
+  sequenceNo: number;
+  inningHalf: InningHalf;
+  inningNumber: number;
+  eventType: string;
+  text: string;
+}
+
+export interface KboLineScore {
+  inning: number;
+  away: number;
+  home: number;
+}
+
+export interface KboGameDetail {
+  id: string;
+  lineScore: KboLineScore[];
+  events: KboGameEvent[];
+}

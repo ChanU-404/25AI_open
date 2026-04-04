@@ -35,6 +35,8 @@ export const api = {
     }).then(j),
 
   kboToday: () => fetch(`${BASE}/api/kbo/games/today`).then(j),
+  kboGameDetail: (gameId: string) => fetch(`${BASE}/api/kbo/games/${gameId}`).then(j),
   kboStandings: () => fetch(`${BASE}/api/kbo/standings`).then(j),
   kboLeaders: (category: 'avg' | 'hr' | 'era' = 'avg') => fetch(`${BASE}/api/kbo/leaders?category=${category}`).then(j),
+  kboStreamUrl: (gameId: string) => `${BASE}/api/kbo/stream/${gameId}`,
 };
