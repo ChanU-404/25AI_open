@@ -1,0 +1,62 @@
+{
+  "asOf": "2026-04-04T12:00:00Z",
+  "games": [
+    {
+      "id": "20260404-LG-DOO",
+      "gameDate": "2026-04-04",
+      "status": "live",
+      "inningHalf": "bottom",
+      "inningNumber": 6,
+      "homeTeam": "두산",
+      "awayTeam": "LG",
+      "homeScore": 1,
+      "awayScore": 3,
+      "stadium": "잠실",
+      "topEvent": "LG 6회초 1타점 적시타"
+    },
+    {
+      "id": "20260404-KIA-LOT",
+      "gameDate": "2026-04-04",
+      "status": "scheduled",
+      "homeTeam": "롯데",
+      "awayTeam": "KIA",
+      "homeScore": 0,
+      "awayScore": 0,
+      "stadium": "사직",
+      "topEvent": "19:00 경기 예정"
+    },
+    {
+      "id": "20260404-NC-SSG",
+      "gameDate": "2026-04-04",
+      "status": "final",
+      "homeTeam": "SSG",
+      "awayTeam": "NC",
+      "homeScore": 5,
+      "awayScore": 2,
+      "stadium": "인천",
+      "topEvent": "SSG 승리"
+    }
+  ],
+  "standings": [
+    { "rank": 1, "team": "LG", "games": 18, "wins": 12, "losses": 6, "draws": 0, "winPct": 0.667, "gamesBehind": 0.0, "recent10": "7-3" },
+    { "rank": 2, "team": "KIA", "games": 18, "wins": 11, "losses": 7, "draws": 0, "winPct": 0.611, "gamesBehind": 1.0, "recent10": "6-4" },
+    { "rank": 3, "team": "두산", "games": 18, "wins": 10, "losses": 8, "draws": 0, "winPct": 0.556, "gamesBehind": 2.0, "recent10": "5-5" }
+  ],
+  "leaders": {
+    "avg": [
+      { "category": "avg", "rank": 1, "player": "홍길동", "team": "LG", "value": 0.372 },
+      { "category": "avg", "rank": 2, "player": "김타자", "team": "KIA", "value": 0.361 },
+      { "category": "avg", "rank": 3, "player": "박안타", "team": "SSG", "value": 0.352 }
+    ],
+    "hr": [
+      { "category": "hr", "rank": 1, "player": "최거포", "team": "롯데", "value": 8 },
+      { "category": "hr", "rank": 2, "player": "이장타", "team": "두산", "value": 7 },
+      { "category": "hr", "rank": 3, "player": "정홈런", "team": "NC", "value": 6 }
+    ],
+    "era": [
+      { "category": "era", "rank": 1, "player": "강에이스", "team": "LG", "value": 1.82 },
+      { "category": "era", "rank": 2, "player": "오투수", "team": "SSG", "value": 2.11 },
+      { "category": "era", "rank": 3, "player": "한마운드", "team": "KIA", "value": 2.28 }
+    ]
+  }
+}

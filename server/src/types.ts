@@ -12,10 +12,10 @@ export interface DepositProduct {
 export type TermMonths = 12 | 24;
 
 export type ProductQuery = {
-  termMonths?: string;       // "12" | "24"
-  minBaseRate?: string;      // "2.5"
-  requireNoConditions?: string; // "true" | "false"
-  bankWhitelist?: string;    // "KB국민은행,신한은행"
+  termMonths?: string;
+  minBaseRate?: string;
+  requireNoConditions?: string;
+  bankWhitelist?: string;
 };
 
 export type AskBody = { question: string };
@@ -35,3 +35,40 @@ export type CalcBody = {
   mode?: '단리(만기일시지급)' | '월복리';
   customRatePct?: number;
 };
+
+export type GameStatus = 'scheduled' | 'live' | 'final' | 'cancelled';
+export type InningHalf = 'top' | 'bottom';
+
+export interface KboGame {
+  id: string;
+  gameDate: string;
+  status: GameStatus;
+  inningHalf?: InningHalf;
+  inningNumber?: number;
+  homeTeam: string;
+  awayTeam: string;
+  homeScore: number;
+  awayScore: number;
+  stadium: string;
+  topEvent?: string;
+}
+
+export interface KboStanding {
+  rank: number;
+  team: string;
+  games: number;
+  wins: number;
+  losses: number;
+  draws: number;
+  winPct: number;
+  gamesBehind: number;
+  recent10: string;
+}
+
+export interface KboLeader {
+  category: 'avg' | 'hr' | 'era';
+  rank: number;
+  player: string;
+  team: string;
+  value: number;
+}
