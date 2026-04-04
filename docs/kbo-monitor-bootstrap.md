@@ -34,3 +34,8 @@ git push origin main
 - pnpm 설치: `npm i -g pnpm`
 - GitHub 기본 브랜치가 `main`인지 확인
 - 원격 저장소 권한(푸시 권한) 확인
+
+
+## 다음 단계
+
+- 상세 실행 플랜은 `docs/kbo-monitor-next-steps.md`를 참고하세요.
