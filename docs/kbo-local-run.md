@@ -1,6 +1,20 @@
 # KBO Monitor 로컬 실행 가이드
 
-## 1) 서버 실행
+화면만 빠르게 보고 싶다면 아래 한 줄이 가장 쉽습니다.
+
+```bash
+./scripts/run-kbo-local.sh
+```
+
+실행 후 브라우저에서 아래 주소를 열어주세요.
+
+- Expo Web: `http://localhost:8081`
+
+---
+
+## 수동 실행 방법
+
+### 1) 서버 실행
 
 ```bash
 npm --prefix server run dev
@@ -14,7 +28,7 @@ curl "http://localhost:4000/api/kbo/games/20260404-LG-DOO"
 curl "http://localhost:4000/api/kbo/leaders?category=hr"
 ```
 
-## 2) 앱(웹) 실행
+### 2) 앱(웹) 실행
 
 네트워크 제약이 있는 환경에서는 Expo가 원격 메타데이터를 읽다가 실패할 수 있어서, 오프라인 모드를 같이 제공합니다.
 
